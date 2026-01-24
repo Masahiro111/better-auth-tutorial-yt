@@ -8,17 +8,24 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { UserAvatar } from "@/components/user-avatar";
+import { getServerSession } from "@/lib/get-session";
+import { User } from "better-auth";
 import { format } from "date-fns";
 import { CalendarDaysIcon, MailIcon, ShieldIcon, UserIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { unauthorized } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Dashboard",
 };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
   // TODO: Check for authentication
+  const session = await getServerSession();
+  const user = session?.user;
+
+  if (!user) unauthorized();
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-12">
@@ -37,15 +44,19 @@ export default function DashboardPage() {
   );
 }
 
-function ProfileInformation() {
+interface ProfileInformationProps {
+  user: User;
+}
+
+function ProfileInformation({ user }: ProfileInformationProps) {
   // TODO: Render real user info
-  const user = {
-    name: "John Doe",
-    email: "john.doe@example.com",
-    image: undefined,
-    role: "admin",
-    createdAt: new Date(),
-  };
+  // const user = {
+  //   name: "John Doe",
+  //   email: "john.doe@example.com",
+  //   image: undefined,
+  //   role: "admin",
+  //   createdAt: new Date(),
+  // };
 
   return (
     <Card>
