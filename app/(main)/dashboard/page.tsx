@@ -8,8 +8,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { UserAvatar } from "@/components/user-avatar";
+import { User } from "@/lib/auth";
 import { getServerSession } from "@/lib/get-session";
-import { User } from "better-auth";
 import { format } from "date-fns";
 import { CalendarDaysIcon, MailIcon, ShieldIcon, UserIcon } from "lucide-react";
 import type { Metadata } from "next";
@@ -37,8 +37,8 @@ export default async function DashboardPage() {
           </p>
         </div>
         {/* TODO: Use actual user data */}
-        <EmailVerificationAlert />
-        <ProfileInformation />
+        {!user.emailVerified && <EmailVerificationAlert />}
+        <ProfileInformation user={user} />
       </div>
     </main>
   );
