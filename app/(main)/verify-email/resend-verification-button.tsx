@@ -1,6 +1,7 @@
 "use client";
 
 import { LoadingButton } from "@/components/loading-button";
+import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
 
 interface ResendVerificationButtonProps {
@@ -16,6 +17,22 @@ export function ResendVerificationButton({
 
   async function resendVerificationEmail() {
     // TODO: Resend verification email
+    setSuccess(null);
+    setError(null);
+    setIsLoading(true);
+
+    const { error } = await authClient.sendVerificationEmail({
+      email,
+      callbackURL: "/email-verified",
+    });
+
+    setIsLoading(false);
+
+    if (error) {
+      setError(error.message || "Something went wrong");
+    } else {
+      setSuccess("Verification email sent successfully");
+    }
   }
 
   return (
