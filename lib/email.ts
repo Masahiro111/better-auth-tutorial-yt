@@ -7,6 +7,7 @@ interface SendEmailValues {
   subject: string;
   text: string;
 }
+
 export async function sendEmail({ to, subject, text }: SendEmailValues) {
   await resend.emails.send({
     from: "onboarding@resend.dev",
