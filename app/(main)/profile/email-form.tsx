@@ -51,7 +51,7 @@ export function EmailForm({ currentEmail }: EmailFormProps) {
     if (error) {
       setError(error.message || "Fialed to initiate email change");
     } else {
-      setStatus("Verification email sent to your current adderss");
+      setStatus("Verification email sent to your current address");
     }
   }
 
