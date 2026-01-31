@@ -11,6 +11,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { authClient } from "@/lib/auth-client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -37,8 +38,21 @@ export function EmailForm({ currentEmail }: EmailFormProps) {
     },
   });
 
-  async function onSubmit(values: UpdateEmailValues) {
+  async function onSubmit({ newEmail }: UpdateEmailValues) {
     // TODO: Handle email update
+    setStatus(null);
+    setError(null);
+
+    const { error } = await authClient.changeEmail({
+      newEmail,
+      callbackURL: "/email-verified",
+    });
+
+    if (error) {
+      setError(error.message || "Fialed to initiate email change");
+    } else {
+      setStatus("Verification email sent to your current adderss");
+    }
   }
 
   const loading = form.formState.isSubmitting;
